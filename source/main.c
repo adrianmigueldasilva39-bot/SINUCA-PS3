@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <string.h>
 #include <tiny3d.h>
 #include <io/pad.h>
@@ -11,7 +10,8 @@ static int conectado[2] = {0, 0};
 static int p2Robo = 1;
 
 static void eventoSistema(u64 status, u64 param, void *usrdata) {
-    (void)param; (void)usrdata;
+    (void)param;
+    (void)usrdata;
     if (status == SYSUTIL_EXIT_GAME) rodando = 0;
 }
 
@@ -36,10 +36,14 @@ static void lerControles(void) {
 
 static void retangulo(float x, float y, float w, float h, unsigned int cor) {
     tiny3d_SetPolygon(TINY3D_QUADS);
-    tiny3d_VertexPos(x, y, 65535);         tiny3d_VertexColor(cor);
-    tiny3d_VertexPos(x + w, y, 65535);     tiny3d_VertexColor(cor);
-    tiny3d_VertexPos(x + w, y + h, 65535); tiny3d_VertexColor(cor);
-    tiny3d_VertexPos(x, y + h, 65535);     tiny3d_VertexColor(cor);
+    tiny3d_VertexPos(x, y, 65535);
+    tiny3d_VertexColor(cor);
+    tiny3d_VertexPos(x + w, y, 65535);
+    tiny3d_VertexColor(cor);
+    tiny3d_VertexPos(x + w, y + h, 65535);
+    tiny3d_VertexColor(cor);
+    tiny3d_VertexPos(x, y + h, 65535);
+    tiny3d_VertexColor(cor);
     tiny3d_End();
 }
 
@@ -54,13 +58,9 @@ static void desenhar(void) {
                         TINY3D_BLEND_ALPHA_FUNC_ADD);
     tiny3d_Project2D();
 
-    /* mesa de teste: madeira por fora, pano verde por dentro */
     retangulo(64, 76, 720, 360, 0x6d3b16ff);
     retangulo(92, 104, 664, 304, 0x0b7a3eff);
-
-    /* quadradinho do P1: verde se controle 1 conectado */
     retangulo(64, 28, 28, 28, conectado[0] ? 0x35e065ff : 0xe03535ff);
-    /* quadradinho do P2: verde se controle 2, amarelo se robo */
     retangulo(756, 28, 28, 28, p2Robo ? 0xffd740ff : 0x35e065ff);
 
     tiny3d_Flip();
@@ -76,7 +76,6 @@ int main(void) {
     while (rodando) {
         sysUtilCheckCallback();
         lerControles();
-        /* fisica do jogo entra aqui, travada em 1/60 */
         desenhar();
     }
 
