@@ -10,4 +10,3 @@ CXXFLAGS	:= $(CFLAGS)
 LDFLAGS		:=
 LIBS		:= -ltiny3d -lrsx -lgcm_sys -lio -lsysutil -lsysfs -lrt -llv2 -lm
 include $(PSL1GHT)/ppu_rules
-# build novo
