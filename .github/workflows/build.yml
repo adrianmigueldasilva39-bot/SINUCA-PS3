@@ -1,0 +1,20 @@
+name: Build PS3 PKG
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/02900/ps3-toolchain-tiny3d:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar PKG
+        run: make pkg
+      - name: Guardar PKG
+        uses: actions/upload-artifact@v4
+        with:
+          name: 8ball-ps3-pkg
+          path: "*.pkg"
+          if-no-files-found: error
